@@ -146,8 +146,11 @@ Upgrade through backed-up uninstall/reinstall; no automatic updater is included.
 python -m unittest discover -s tests -v
 ```
 
-CI defines Linux/macOS/Windows on Python 3.10/3.12/3.14. Defining this matrix does
-not claim every runner has executed. [Verification](docs/verification.md) records
+CI tests Python 3.10, 3.12 and 3.14 on Linux, macOS and Windows. Each run
+queues the macOS jobs one at a time to limit demand for hosted runners.
+To start a fresh run without a commit, select **Actions → Tests → Run workflow**.
+
+[Verification](docs/verification.md) records
 actual local results and official API documentation. Native tools run with the
 user's permissions, not an OS sandbox. See [attribution](ATTRIBUTION.md) for the
 MIT license's scope and the independent implementation's provenance.
